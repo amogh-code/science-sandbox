@@ -1,0 +1,77 @@
+/** Everyday things: mass in kg, width and height in m, how much air they catch (Cd times area, m²), and which picture to draw. */
+export interface Thing { id: string; names: string; m: number; w: number; h: number; cda: number; pic: Pic; round?: boolean; rho?: number; color?: string; bounce?: number }
+export type Pic = 'ball' | 'hammer' | 'feather' | 'block' | 'egg' | 'apple' | 'piano' | 'elephant' | 'car' | 'person' | 'bowling' | 'coin' | 'book' | 'cat' | 'balloon' | 'rock' | 'melon' | 'paper' | 'football' | 'basketball' | 'crate' | 'anvil' | 'rocket' | 'phone' | 'ice' | 'cork' | 'duck' | 'wheel' | 'ring' | 'pig' | 'arrow' | 'planet' | 'star' | 'ship';
+const t = (id: string, names: string, m: number, w: number, h: number, cd: number, pic: Pic, more: Partial<Thing> = {}): Thing => ({ id, names, m, w, h, cda: cd * w * h * (more.round ? Math.PI / 4 : 1), pic, ...more });
+export const THINGS: Thing[] = [
+  t('hammer', 'hammer,mallet', 1.32, 0.13, 0.33, 1.0, 'hammer', { rho: 3200 }),
+  t('feather', 'feather,plume', 0.0005, 0.03, 0.15, 1.3, 'feather', { rho: 60 }),
+  t('ball', 'ball,sphere,orb,marble ball', 0.5, 0.1, 0.1, 0.47, 'ball', { round: true, rho: 955, bounce: 0.75 }),
+  t('cannonball', 'cannonball,cannon ball,shot put,shot', 5.4, 0.11, 0.11, 0.47, 'ball', { round: true, rho: 7850, color: '#3b3f47' }),
+  t('bowling ball', 'bowling ball', 6.8, 0.216, 0.216, 0.47, 'bowling', { round: true, rho: 1290 }),
+  t('marble', 'marble,marbles', 0.0055, 0.016, 0.016, 0.47, 'ball', { round: true, rho: 2500, color: '#2a6f9e' }),
+  t('tennis ball', 'tennis ball', 0.058, 0.067, 0.067, 0.55, 'ball', { round: true, rho: 370, color: '#b9cf3a', bounce: 0.75 }),
+  t('ping pong ball', 'ping pong ball,table tennis ball,ping-pong ball', 0.0027, 0.04, 0.04, 0.47, 'ball', { round: true, rho: 84, color: '#f4f1e8', bounce: 0.85 }),
+  t('golf ball', 'golf ball', 0.0459, 0.0427, 0.0427, 0.27, 'ball', { round: true, rho: 1130, color: '#f4f4f0', bounce: 0.8 }),
+  t('baseball', 'baseball', 0.145, 0.074, 0.074, 0.35, 'ball', { round: true, rho: 700, color: '#efe9dc' }),
+  t('cricket ball', 'cricket ball', 0.16, 0.0719, 0.0719, 0.45, 'ball', { round: true, rho: 820, color: '#a52a2a' }),
+  t('football', 'football,soccer ball', 0.43, 0.22, 0.22, 0.25, 'football', { round: true, rho: 77, bounce: 0.8 }),
+  t('basketball', 'basketball', 0.62, 0.24, 0.24, 0.5, 'basketball', { round: true, rho: 86, bounce: 0.8 }),
+  t('beach ball', 'beach ball', 0.1, 0.4, 0.4, 0.47, 'football', { round: true, rho: 3 }),
+  t('balloon', 'balloon,balloons', 0.004, 0.28, 0.32, 0.47, 'balloon', { rho: 1.5 }),
+  t('snowball', 'snowball', 0.25, 0.09, 0.09, 0.5, 'ball', { round: true, rho: 500, color: '#f6f8fa' }),
+  t('raindrop', 'raindrop,rain drop,drop of rain,drop of water,water drop', 0.0000042, 0.002, 0.002, 0.5, 'ball', { round: true, rho: 998, color: '#2f7f95' }),
+  t('egg', 'egg,eggs', 0.057, 0.044, 0.057, 0.45, 'egg', { rho: 1035 }),
+  t('apple', 'apple,apples', 0.18, 0.08, 0.08, 0.5, 'apple', { rho: 840 }),
+  t('orange', 'orange', 0.15, 0.075, 0.075, 0.47, 'ball', { round: true, rho: 840, color: '#d9901f' }),
+  t('watermelon', 'watermelon,melon', 7, 0.25, 0.25, 0.47, 'melon', { rho: 950 }),
+  t('pumpkin', 'pumpkin', 6, 0.28, 0.24, 0.5, 'melon', { rho: 700, color: '#c77416' }),
+  t('grape', 'grape,grapes', 0.005, 0.02, 0.02, 0.47, 'ball', { round: true, rho: 1080, color: '#6b2a63' }),
+  t('coconut', 'coconut', 1.4, 0.16, 0.16, 0.47, 'ball', { round: true, rho: 650, color: '#6e4a2c' }),
+  t('piano', 'piano,grand piano', 480, 1.5, 1.5, 1.1, 'piano', { rho: 280 }),
+  t('elephant', 'elephant,elephants', 5000, 5.5, 3.2, 0.9, 'elephant', { rho: 1000 }),
+  t('car', 'car,cars', 1500, 4.4, 1.5, 0.32, 'car', { rho: 300 }),
+  t('truck', 'truck,lorry,trucks', 15000, 8, 3, 0.8, 'car', { rho: 350, color: '#2c6e5a' }),
+  t('bus', 'bus', 12000, 11, 3.1, 0.7, 'car', { rho: 200, color: '#b3202e' }),
+  t('person', 'person,human,man,woman,skydiver,diver,jumper,parachutist,boy,girl,kid,child,astronaut,me,student,adult', 80, 0.5, 1.75, 0.5, 'person', { rho: 985 }),
+  t('cat', 'cat,cats,kitten', 4.5, 0.46, 0.25, 0.9, 'cat', { rho: 1000 }),
+  t('dog', 'dog,puppy', 25, 0.8, 0.55, 0.9, 'cat', { rho: 1000, color: '#8a5a30' }),
+  t('tiger', 'tiger,lion', 200, 2, 1, 0.9, 'cat', { rho: 1000, color: '#c9862c' }), t('horse', 'horse', 500, 2.4, 1.6, 0.9, 'pig', { rho: 1000, color: '#7d5230' }), t('whale', 'whale', 100000, 25, 5, 0.3, 'pig', { rho: 1000, color: '#50687c' }), t('chicken', 'chicken,hen,penguin,bird', 2, 0.3, 0.35, 0.7, 'duck', { rho: 900 }),
+  t('mouse', 'mouse', 0.02, 0.08, 0.03, 0.9, 'cat', { rho: 1000, color: '#8d8a88' }),
+  t('ant', 'ant', 0.000003, 0.005, 0.002, 1.0, 'cat', { rho: 1000, color: '#2a2320' }),
+  t('pig', 'pig', 100, 1.2, 0.7, 0.9, 'pig', { rho: 1000 }),
+  t('cow', 'cow', 650, 2.4, 1.5, 0.9, 'pig', { rho: 1000, color: '#ece6da' }),
+  t('duck', 'duck,rubber duck', 0.08, 0.1, 0.1, 0.5, 'duck', { rho: 150 }),
+  t('coin', 'coin,penny,coins', 0.0075, 0.024, 0.024, 1.1, 'coin', { rho: 8000 }),
+  t('book', 'book,textbook', 0.9, 0.2, 0.26, 1.1, 'book', { rho: 700 }),
+  t('sheet of paper', 'sheet of paper,paper,piece of paper,leaf', 0.005, 0.21, 0.297, 1.2, 'paper', { rho: 800 }),
+  t('phone', 'phone,smartphone,mobile', 0.19, 0.075, 0.15, 1.1, 'phone', { rho: 1700 }),
+  t('rock', 'rock,stone,boulder,rocks,stones,pebble', 5, 0.15, 0.15, 0.6, 'rock', { rho: 2650 }),
+  t('brick', 'brick,bricks', 2.8, 0.215, 0.065, 1.05, 'block', { rho: 1900, color: '#9d4632' }),
+  t('block', 'block,box,cube,slab,blocks,boxes,mass,weight,object,crate', 2, 0.15, 0.15, 1.05, 'block', { rho: 650, color: '#b98548' }),
+  t('anvil', 'anvil', 50, 0.5, 0.3, 1.05, 'anvil', { rho: 7850 }),
+  t('cork', 'cork', 0.004, 0.022, 0.04, 0.8, 'cork', { rho: 240 }),
+  t('log', 'log,wood', 20, 0.8, 0.25, 0.9, 'block', { rho: 600, color: '#7b5230' }),
+  t('ice cube', 'ice cube,ice,iceberg', 0.02, 0.03, 0.03, 1.05, 'ice', { rho: 917 }),
+  t('ship', 'ship,boat', 60000, 24, 9, 0.8, 'ship', { rho: 300 }),
+  t('ring', 'ring,hoop', 1, 0.5, 0.5, 1.0, 'ring', { round: true, rho: 2700 }),
+  t('wheel', 'wheel,cylinder,disc,disk,can,tyre,tire', 1, 0.3, 0.3, 1.0, 'wheel', { round: true, rho: 1100 }),
+  t('arrow', 'arrow,dart,javelin,spear', 0.03, 0.8, 0.03, 0.1, 'arrow', { rho: 1500 }),
+  t('bullet', 'bullet', 0.008, 0.009, 0.009, 0.3, 'ball', { round: true, rho: 11000, color: '#a8752c' }),
+  t('rocket', 'rocket,spaceship,spacecraft,ship in space', 1000, 1, 5, 0.3, 'rocket', { rho: 800 }),
+];
+// More of the house, drawn as a labelled crate: name, kg, width and height in m.
+for (const e of 'toaster:1.5:.28:.2,fridge:70:.6:1.8,laptop:1.8:.35:.24,chair:5:.45:.9,sofa:40:2:.8,shoe:.4:.28:.12,banana:.12:.18:.05,pizza:1:.33:.03,washing machine:65:.6:.85,television:12:1.1:.65,tv:12:1.1:.65,bicycle:9:1.7:1,bike:9:1.7:1,guitar:2:.35:1,bed:45:1.5:.6,pen:.01:.14:.01,pencil:.006:.18:.007,spoon:.04:.17:.03,cup:.3:.08:.1,mug:.35:.09:.1,bottle:.6:.07:.25,potato:.2:.09:.06,tomato:.15:.07:.06,lemon:.1:.08:.06,cake:1:.25:.12,sandwich:.25:.12:.06,backpack:6:.3:.45,key:.01:.06:.02,brain:1.4:.17:.13,mattress:20:1.5:.25,helicopter:2000:10:3,tank:55000:8:2.5,umbrella:.4:.9:.6,kettle:1.2:.2:.22,lamp:2:.25:.5,doll:.3:.12:.3,teddy bear:.3:.25:.3,skateboard:2.5:.8:.12,cactus:1:.15:.3,burger:.25:.11:.07,dictionary:2:.2:.27,microwave:12:.5:.3,suitcase:20:.5:.75,pillow:.6:.6:.4,house:100000:10:8'.split(',')) { const [n, m, w, h] = e.split(':'); THINGS.push(t(n, n, +m, +w, +h, 1, 'crate', { rho: +m / (+w * +h * Math.min(+w, +h)) })); }
+export const THING = Object.fromEntries(THINGS.map(x => [x.id, x])) as Record<string, Thing>;
+
+/** Materials: density kg/m³, friction on a dry slope, colour, bounce. */
+export interface Material { names: string; rho: number; mu: number; color: string; e: number }
+export const MATERIALS: Record<string, Material> = {
+  steel: { names: 'steel,iron,metal,stainless', rho: 7850, mu: 0.35, color: '#8d96a0', e: 0.6 }, wooden: { names: 'wooden,wood,oak,pine,bamboo', rho: 650, mu: 0.4, color: '#b98548', e: 0.5 },
+  rubber: { names: 'rubber,bouncy', rho: 1150, mu: 0.9, color: '#b0243c', e: 0.85 }, gold: { names: 'gold,golden', rho: 19300, mu: 0.4, color: '#d8a520', e: 0.4 },
+  lead: { names: 'lead', rho: 11340, mu: 0.45, color: '#5d626b', e: 0.1 }, glass: { names: 'glass,crystal', rho: 2500, mu: 0.4, color: '#9cc4bd', e: 0.7 },
+  ice: { names: 'ice,icy,frozen', rho: 917, mu: 0.03, color: '#bfe0ea', e: 0.3 }, stone: { names: 'stone,marble,granite,rocky', rho: 2650, mu: 0.6, color: '#8e8a83', e: 0.5 },
+  plastic: { names: 'plastic,nylon', rho: 1050, mu: 0.3, color: '#2f9e8f', e: 0.7 }, foam: { names: 'foam,styrofoam,polystyrene,sponge,cotton', rho: 30, mu: 0.6, color: '#f1ead9', e: 0.3 },
+  copper: { names: 'copper,brass,bronze', rho: 8900, mu: 0.35, color: '#b5673a', e: 0.5 }, aluminium: { names: 'aluminium,aluminum,tin', rho: 2700, mu: 0.35, color: '#b9bfc4', e: 0.5 },
+  concrete: { names: 'concrete,cement', rho: 2400, mu: 0.6, color: '#9a968c', e: 0.3 }, clay: { names: 'clay,putty,dough,sticky', rho: 1700, mu: 0.7, color: '#8f5338', e: 0 },
+  diamond: { names: 'diamond', rho: 3510, mu: 0.1, color: '#dff3f5', e: 0.8 },
+};

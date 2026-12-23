@@ -1,0 +1,17 @@
+import type { Stage, Rect } from '../tray/stage';
+export interface Plot { xs: number[]; ys: number[]; line?: [number, number][]; logx?: boolean; logy?: boolean; tint: number; lo: string; hi: string; top?: string; caption: string; y0?: boolean; size?: number; bottom?: string }
+/** A graph the way you would make one on a beach: two grooves, pebbles for what was measured, one stroke for the rule. */
+export class Pebbles {
+  px: [number, number, number][] = []; t = 0; private pen = 0; private path: [number, number][] = []; private down: boolean[] = [];
+  constructor(private s: Stage, private r: Rect, private p: Plot, private delay = 0) {
+    const f = (v: number, log?: boolean) => log ? Math.log(v) : v, X = p.xs.map(v => f(v, p.logx)), ok = p.ys.map(v => isFinite(v) && (!p.logy || v > 0)), Y = p.ys.map(v => f(v, p.logy)), all = [...Y.filter((_, i) => ok[i]), ...(p.line ?? []).map(q => f(q[1], p.logy)).filter(isFinite)]; let y0 = p.y0 && !p.logy ? 0 : Math.min(...all), y1 = Math.max(...all); const x0 = Math.min(...X, ...(p.line ?? []).map(q => f(q[0], p.logx))), x1 = Math.max(...X, ...(p.line ?? []).map(q => f(q[0], p.logx))); if (y1 - y0 < 1e-3 * Math.abs(y1) || y1 === y0) { y0 -= Math.abs(y0) * 0.5 + 1e-9; y1 += Math.abs(y1) * 0.5 + 1e-9; }
+    const pad = 14, bx = r.x + pad, by = r.y + r.h - pad, w = r.w - pad * 2, h = r.h - pad * 2.4, at = (x: number, y: number): [number, number] => [bx + 8 + (x - x0) / (x1 - x0 || 1) * (w - 16), by - 8 - (y - y0) / (y1 - y0) * (h - 14)];
+    s.sand.stroke(bx, r.y, bx, by, 5, 6); s.sand.stroke(bx, by, bx + w, by, 5, 6); X.forEach((x, i) => { if (ok[i]) this.px.push([...at(x, Y[i]), i]); }); if (p.line) for (const [x, y] of p.line) this.path.push(at(f(x, p.logx), f(y, p.logy)));
+    const z = p.size ?? (s.small ? 17 : 21), sm = z * 0.8; s.labelPx(p.lo, bx, by + sm * 1.5, sm); s.labelPx(p.hi, bx + w, by + sm * 1.5, sm, { align: 'right' }); s.labelPx(p.caption, r.x + r.w / 2 + pad / 2, r.y - z * 0.55, z, { align: 'center', color: s.hue(p.tint) });
+  }
+  get done() { return this.t > this.delay + 1.5 && this.pen >= this.path.length - 1; }
+  step(dt: number) { this.t += dt; const t = this.t - this.delay; this.px.forEach(([x, y], i) => { if (!this.down[i] && t > 0.35 + i * 0.035) { this.down[i] = true; this.s.sand.stroke(x, y, x, y + 0.01, 10, 4); } }); if (t > 1.1) { const to = Math.min(this.path.length - 1, Math.floor((t - 1.1) / 0.8 * this.path.length)); while (this.pen < to) { const a = this.path[this.pen], b = this.path[++this.pen]; this.s.sand.stroke(a[0], a[1], b[0], b[1], 6, 6, this.s.powder(this.p.tint), 0.92); } } }
+  draw() { const c = this.s.c, t = this.t - this.delay, R = this.s.small ? 5.5 : 7; c.save(); c.shadowColor = 'rgba(22,12,2,.5)'; c.shadowBlur = 5; c.shadowOffsetX = 5; c.shadowOffsetY = 5; this.px.forEach(([x, y], i) => { const q = Math.min(1, Math.max(0, (t - i * 0.035) / 0.35)); if (!q) return; const g = i % 3; c.fillStyle = this.s.dark ? ['#e9e2d2', '#cfc6b4', '#f5efe2'][g] : ['#6f6a63', '#8d877d', '#5b5650'][g]; c.beginPath(); c.ellipse(x, y - (1 - q * q) * 120, R * (1 + 0.12 * g), R * 0.86, i, 0, 7); c.fill(); }); c.restore(); }
+  near(x: number, y: number): number { let b = 34, k = -1; for (const [a, c, i] of this.px) { const d = Math.hypot(a - x, c - y); if (d < b) { b = d; k = i; } } return k; }
+  inside(x: number, y: number) { const r = this.r; return x > r.x && x < r.x + r.w && y > r.y - 20 && y < r.y + r.h + 20; }
+}
