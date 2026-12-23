@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import { SAID, NOT } from './sentences';
 import { KINDS, build } from '../src/kinds/index';
-import { amend, plain, study } from '../src/lang/ask';
+import { amend, loose, plain, study } from '../src/lang/ask';
 import { TOUR } from '../src/ui/tour';
 
 describe('reading plain English', () => {
@@ -18,5 +18,8 @@ describe('answering questions by running trials', () => {
     expect(p('Does the mass matter?', 'Drop a hammer on the Moon.')).toEqual({ kind: 'none' }); const a = p('What angle goes farthest?', 'Throw a ball at 20 m/s on the Moon.'); expect(a.kind).toBe('peak'); if (a.kind === 'peak') expect(Math.abs(a.x * 180 / Math.PI - 45)).toBeLessThan(0.5);
     expect(p('How does the gap change the stripe gap?', 'Shine red light through two slits.')).toMatchObject({ kind: 'power', p: -1 }); expect(p('How does the field change the curl?', 'Fire an electron through a 1 mT magnetic field.')).toMatchObject({ kind: 'power', p: -1 });
   });
+  test('the ? stone always answers about the experiment in the tray', () => {
+    const wrong: string[] = []; for (const t of TOUR) { const b = build(t)!, m = b.exp.measures[0]; if (!m || b.exp.heavy || !loose(b).length) continue; const s = study(`What changes the ${m.label.replace(/^the /, '')}?`, t); if (s?.of.kind !== b.kind || s.measure.id !== m.id) wrong.push(`${t} -> ${s?.of.kind.id}, ${s?.measure.label}`); } expect(wrong).toEqual([]);
+  }, 60000);
   test('changes the last sentence when asked to', () => { expect(amend('Drop a ball on the Moon.', 'now on Mars')).toBe('Drop a ball on Mars.'); expect(amend('Throw a ball at 20 m/s.', 'make it 40 m/s')).toBe('Throw a ball at 40 m/s.'); });
 });

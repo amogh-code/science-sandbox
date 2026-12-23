@@ -1,16 +1,18 @@
 {
   "title": "Science Sandbox",
   "words": "Living sentences",
+  "play": "play.html",
   "what": [
     "Write an experiment in plain words and it happens in a tray of sand.",
     "Drag any number in the sentence, or tap a word to swap a feather for an elephant or the Moon for Mars.",
     "There are 40 kinds of experiment, from a falling piano to two colliding galaxies."
   ],
   "use": [
-    "Touch the hammer and the feather to drop them.",
-    "Press the pencil and write your own, such as: Throw a watermelon at 30 m/s on Mars.",
+    "Press Start, then touch the hammer and the feather to drop them.",
+    "On a phone, tap a number to pull its dial and tap a word to swap it. On a laptop, drag the number, or just start typing.",
+    "Write your own, such as: Throw a watermelon at 30 m/s on Mars.",
     "Press the question mark to find out what changes the result. It runs up to a hundred trials and says what it found.",
-    "Press the arrow to rake the sand and see the next one."
+    "Press the arrow, or flick the sand, to see the next one."
   ],
   "built": [
     "A small hand-written grammar reads the sentence. There is no chatbot, and nothing you type leaves your device.",
@@ -19,36 +21,116 @@
     "It was checked against real measurements: gold foil counts from 1913, school flu from 1978, raindrops from 1949 and the years of eight planets."
   ],
   "stack": [
-    { "name": "TypeScript", "why": "Every engine, the grammar and the page, with no libraries at run time." },
-    { "name": "WebGL 2", "why": "Lights the sand on the graphics chip, fresh for every frame." },
-    { "name": "Vite", "why": "Builds the page into a few small files." },
-    { "name": "Vitest", "why": "Runs 32 tests against textbook answers and real measurements." },
-    { "name": "Playwright", "why": "Plays the page in a real browser and takes every picture on it." }
+    {
+      "name": "TypeScript",
+      "why": "Every engine, the grammar and the page, with no libraries at run time."
+    },
+    {
+      "name": "WebGL 2",
+      "why": "Lights the sand on the graphics chip, fresh for every frame."
+    },
+    {
+      "name": "Vite",
+      "why": "Builds the page into a few small files."
+    },
+    {
+      "name": "Vitest",
+      "why": "Runs 33 tests against textbook answers and real measurements."
+    },
+    {
+      "name": "Playwright",
+      "why": "Plays every page in a real browser as a phone and as a laptop, and takes the pictures."
+    }
   ],
   "research": [
-    { "text": "Counts of particles bouncing off gold foil at nine angles, 1913.", "source": "Geiger and Marsden", "url": "https://www.desy.de/~hoffmann/Physik/GeigerMarsden-1913" },
-    { "text": "Boys in bed each day during a flu outbreak at an English boarding school, 1978.", "source": "R outbreaks package", "url": "https://search.r-project.org/CRAN/refmans/outbreaks/html/influenza_england_1978_school.html" },
-    { "text": "The paths of the planets.", "source": "NASA Jet Propulsion Laboratory", "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html" },
-    { "text": "How strongly air drags on a ball at any speed.", "source": "Faith Morrison, Michigan Tech", "url": "https://pages.mtu.edu/~fmorriso/cm310/DataCorrelationsforExaminations2013.pdf" },
-    { "text": "How often swirls peel off a round pole.", "source": "Williamson, 1989", "url": "https://apps.dtic.mil/sti/pdfs/ADA224798.pdf" },
-    { "text": "The jump from the edge of space, used to test the falling engine.", "source": "Red Bull Stratos, Wikipedia", "url": "https://en.wikipedia.org/wiki/Red_Bull_Stratos" },
-    { "text": "Mendel's own counts of peas.", "source": "University of Hamburg", "url": "https://www-archiv.fdm.uni-hamburg.de/b-online/library/bio201/mendmonoresult.html" },
-    { "text": "The idea that a number in a sentence should be something you can drag.", "source": "Bret Victor, Scrubbing Calculator", "url": "https://worrydream.com/ScrubbingCalculator/" },
-    { "text": "An early program that read physics problems in English, 1976.", "source": "Gordon Novak, ISAAC", "url": "https://www.cs.utexas.edu/~novak/ajcl76.html" }
+    {
+      "text": "Counts of particles bouncing off gold foil at nine angles, 1913.",
+      "source": "Geiger and Marsden",
+      "url": "https://www.desy.de/~hoffmann/Physik/GeigerMarsden-1913"
+    },
+    {
+      "text": "Boys in bed each day during a flu outbreak at an English boarding school, 1978.",
+      "source": "R outbreaks package",
+      "url": "https://search.r-project.org/CRAN/refmans/outbreaks/html/influenza_england_1978_school.html"
+    },
+    {
+      "text": "How fast raindrops of each size fall, timed in still air, 1949.",
+      "source": "Gunn and Kinzer",
+      "url": "https://scilit.com/publications/56bccd9ccb2b94bdd6e5137d27f77249"
+    },
+    {
+      "text": "The paths of the planets.",
+      "source": "NASA Jet Propulsion Laboratory",
+      "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html"
+    },
+    {
+      "text": "Sizes, masses and years of the planets.",
+      "source": "NASA Planetary Fact Sheet",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html"
+    },
+    {
+      "text": "How strongly air drags on a ball at any speed.",
+      "source": "Faith Morrison, Michigan Tech",
+      "url": "https://pages.mtu.edu/~fmorriso/cm310/DataCorrelationsforExaminations2013.pdf"
+    },
+    {
+      "text": "How often swirls peel off a round pole.",
+      "source": "Williamson, 1989",
+      "url": "https://apps.dtic.mil/sti/pdfs/ADA224798.pdf"
+    },
+    {
+      "text": "The jump from the edge of space, used to test the falling engine.",
+      "source": "Red Bull Stratos, Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Red_Bull_Stratos"
+    },
+    {
+      "text": "Mendel's own counts of peas.",
+      "source": "University of Hamburg",
+      "url": "https://www-archiv.fdm.uni-hamburg.de/b-online/library/bio201/mendmonoresult.html"
+    },
+    {
+      "text": "The idea that a number in a sentence should be something you can drag.",
+      "source": "Bret Victor, Scrubbing Calculator",
+      "url": "https://worrydream.com/ScrubbingCalculator/"
+    },
+    {
+      "text": "An early program that read physics problems in English, 1976.",
+      "source": "Gordon Novak, ISAAC",
+      "url": "https://www.cs.utexas.edu/~novak/ajcl76.html"
+    }
   ],
   "limits": [
     "It knows 40 kinds of experiment. No chemistry and no circuits yet. When it does not know, it says so.",
     "Most scenes are flat, and small things are drawn bigger than life. The numbers are real.",
     "Crater sizes can be off by a third.",
     "Outbreaks, foxes and rabbits are simple dots with simple rules, not forecasts.",
-    "It has been tested at phone sizes in a desktop browser, not yet on a real phone."
+    "It has been tested at phone sizes in a desktop browser, not yet on a real phone, in Safari or in Firefox.",
+    "Nobody has measured whether playing with it teaches anything."
   ],
   "pictures": [
-    { "src": "https://amogh-code.github.io/science-sandbox/pictures/moon.jpg", "text": "A hammer and a feather on the Moon" },
-    { "src": "https://amogh-code.github.io/science-sandbox/pictures/prism.jpg", "text": "White light through a prism" },
-    { "src": "https://amogh-code.github.io/science-sandbox/pictures/galaxies.jpg", "text": "Two galaxies colliding" },
-    { "src": "https://amogh-code.github.io/science-sandbox/pictures/pond.jpg", "text": "Two stones in a pond" },
-    { "src": "https://amogh-code.github.io/science-sandbox/pictures/cannon.jpg", "text": "Which angle throws farthest?" },
-    { "src": "https://amogh-code.github.io/science-sandbox/pictures/question.jpg", "text": "It finds the rules by itself" }
+    {
+      "src": "https://amogh-code.github.io/science-sandbox/pictures/moon.jpg",
+      "text": "A hammer and a feather on the Moon"
+    },
+    {
+      "src": "https://amogh-code.github.io/science-sandbox/pictures/prism.jpg",
+      "text": "White light through a prism"
+    },
+    {
+      "src": "https://amogh-code.github.io/science-sandbox/pictures/galaxies.jpg",
+      "text": "Two galaxies colliding"
+    },
+    {
+      "src": "https://amogh-code.github.io/science-sandbox/pictures/pond.jpg",
+      "text": "Two stones in a pond"
+    },
+    {
+      "src": "https://amogh-code.github.io/science-sandbox/pictures/cannon.jpg",
+      "text": "Which angle throws farthest?"
+    },
+    {
+      "src": "https://amogh-code.github.io/science-sandbox/pictures/question.jpg",
+      "text": "It finds the rules by itself"
+    }
   ]
 }

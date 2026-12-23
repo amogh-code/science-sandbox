@@ -1,5 +1,5 @@
 /** Solid bodies in two dimensions: boxes, balls, a floor, and rods that hold them. */
-export interface Solid { x: number; y: number; a: number; vx: number; vy: number; w: number; im: number; iI: number; m: number; r: number; v: number[]; mu: number; e: number; rad: number; tag?: string; tint?: number; asleep?: boolean }
+export interface Solid { x: number; y: number; a: number; vx: number; vy: number; w: number; im: number; iI: number; m: number; r: number; v: number[]; mu: number; e: number; rad: number; tag?: string; tint?: number; asleep?: boolean; /** Where it was when this step began. */ px?: number; py?: number; pa?: number }
 interface Contact { A: Solid; B: Solid; nx: number; ny: number; px: number; py: number; sep: number; pn: number; pt: number; ra: number[]; rb: number[]; mn: number; mt: number; vn: number; key: number }
 export interface Rod { A: Solid; ax: number; ay: number; B?: Solid; bx: number; by: number; len: number; rope?: boolean; p: number }
 
@@ -29,21 +29,23 @@ export class Rigid {
     const S = this.solids, cs: Contact[] = []; this.hits = []; const size = S.reduce((a, s) => s.im ? Math.min(a, s.rad) : a, Infinity), slop = 0.02 * size;
     for (let i = 0; i < S.length; i++) for (let j = i + 1; j < S.length; j++) { const A = S[i], B = S[j]; if (!A.im && !B.im) continue; if (A.im && B.im && Math.hypot(A.x - B.x, A.y - B.y) > A.rad + B.rad + slop) continue; this.touch(A, B, cs, i * 512 + j, slop + 0.5 * dt * (Math.hypot(A.vx - B.vx, A.vy - B.vy))); }
     for (const c of cs) { const { A, B, nx, ny } = c; c.ra = [c.px - A.x, c.py - A.y]; c.rb = [c.px - B.x, c.py - B.y]; const an = c.ra[0] * ny - c.ra[1] * nx, bn = c.rb[0] * ny - c.rb[1] * nx, at = -c.ra[0] * nx - c.ra[1] * ny, bt = -c.rb[0] * nx - c.rb[1] * ny; c.mn = 1 / (A.im + B.im + A.iI * an * an + B.iI * bn * bn); c.mt = 1 / (A.im + B.im + A.iI * at * at + B.iI * bt * bt); c.vn = this.rel(c)[0]; const o = this.old.get(c.key); if (o) { c.pn = o.pn; c.pt = o.pt; } }
-    const h = dt / this.sub, moved = new Map(S.map(s => [s, [s.x, s.y, s.a]]));
+    const h = dt / this.sub; for (const s of S) { s.px = s.x; s.py = s.y; s.pa = s.a; }
     for (let k = 0; k < this.sub; k++) {
       for (const s of S) if (s.im) s.vy -= this.g * h; for (const c of cs) this.push(c, c.pn, c.pt); for (const r of this.rods) this.pull(r, h, true, r.p);
-      for (let it = 0; it < 3; it++) { for (const r of this.rods) this.pull(r, h, true); this.solve(cs, h, true, moved); } for (const s of S) if (s.im) { s.x += s.vx * h; s.y += s.vy * h; s.a += s.w * h; } for (const r of this.rods) this.pull(r, h, false); this.solve(cs, h, false, moved);
+      for (let it = 0; it < 3; it++) { for (const r of this.rods) this.pull(r, h, true); this.solve(cs, h, true); } for (const s of S) if (s.im) { s.x += s.vx * h; s.y += s.vy * h; s.a += s.w * h; } for (const r of this.rods) this.pull(r, h, false); this.solve(cs, h, false);
     }
     for (const c of cs) if (c.vn < -0.25 * Math.sqrt(this.g * size) && c.pn > 0) { const e = Math.max(c.A.e, c.B.e), [vn] = this.rel(c), p = Math.max(0, -c.mn * (vn + e * c.vn)); this.push(c, p, 0); this.hits.push({ x: c.px, y: c.py, v: -c.vn }); }
     this.old = new Map(cs.map(c => [c.key, c])); this.t += dt;
   }
   private rel(c: Contact) { const { A, B, ra, rb, nx, ny } = c, dx = B.vx - B.w * rb[1] - A.vx + A.w * ra[1], dy = B.vy + B.w * rb[0] - A.vy - A.w * ra[0]; return [dx * nx + dy * ny, -dx * ny + dy * nx]; }
   private push(c: Contact, pn: number, pt: number) { const { A, B, ra, rb } = c, x = pn * c.nx - pt * c.ny, y = pn * c.ny + pt * c.nx; A.vx -= A.im * x; A.vy -= A.im * y; A.w -= A.iI * (ra[0] * y - ra[1] * x); B.vx += B.im * x; B.vy += B.im * y; B.w += B.iI * (rb[0] * y - rb[1] * x); }
-  private solve(cs: Contact[], h: number, bias: boolean, was: Map<Solid, number[]>) {
+  /** One pass over every contact. Written out flat: this is where the time goes. */
+  private solve(cs: Contact[], h: number, bias: boolean) {
     const zeta = 10, om = 2 * Math.PI * Math.min(30, 0.25 / h), a1 = 2 * zeta + h * om, a2 = h * om * a1, a3 = 1 / (1 + a2), rate = om / a1, soft = a2 * a3;
     for (const c of cs) {
-      const wa = was.get(c.A)!, wb = was.get(c.B)!, sep = c.sep + ((c.B.x - wb[0]) - (c.B.a - wb[2]) * c.rb[1] - (c.A.x - wa[0]) + (c.A.a - wa[2]) * c.ra[1]) * c.nx + ((c.B.y - wb[1]) + (c.B.a - wb[2]) * c.rb[0] - (c.A.y - wa[1]) - (c.A.a - wa[2]) * c.ra[0]) * c.ny; let b = 0, m = 1, i = 0; if (sep > 0) b = sep / h; else if (bias) { b = Math.max(rate * (sep + 0.004 * c.B.rad), -4); m = soft; i = a3; }
-      const [vn] = this.rel(c), pn = Math.max(0, c.pn - c.mn * m * (vn + b) - i * c.pn), d = pn - c.pn; c.pn = pn; this.push(c, d, 0); const [, vt] = this.rel(c), lim = Math.sqrt(c.A.mu * c.B.mu) * c.pn, pt = Math.max(-lim, Math.min(lim, c.pt - c.mt * vt)), dt = pt - c.pt; c.pt = pt; this.push(c, 0, dt);
+      const { A, B, nx, ny } = c, ax = c.ra[0], ay = c.ra[1], bx = c.rb[0], by = c.rb[1], da = A.a - A.pa!, db = B.a - B.pa!, sep = c.sep + ((B.x - B.px!) - db * by - (A.x - A.px!) + da * ay) * nx + ((B.y - B.py!) + db * bx - (A.y - A.py!) - da * ax) * ny; let b = 0, m = 1, i = 0; if (sep > 0) b = sep / h; else if (bias) { b = Math.max(rate * (sep + 0.004 * B.rad), -4); m = soft; i = a3; }
+      const vn = (B.vx - B.w * by - A.vx + A.w * ay) * nx + (B.vy + B.w * bx - A.vy - A.w * ax) * ny, pn = Math.max(0, c.pn - c.mn * m * (vn + b) - i * c.pn), d = pn - c.pn; c.pn = pn; let x = d * nx, y = d * ny; A.vx -= A.im * x; A.vy -= A.im * y; A.w -= A.iI * (ax * y - ay * x); B.vx += B.im * x; B.vy += B.im * y; B.w += B.iI * (bx * y - by * x);
+      const vt = (B.vy + B.w * bx - A.vy - A.w * ax) * nx - (B.vx - B.w * by - A.vx + A.w * ay) * ny, lim = Math.sqrt(A.mu * B.mu) * pn, pt = Math.max(-lim, Math.min(lim, c.pt - c.mt * vt)), e = pt - c.pt; c.pt = pt; x = -e * ny; y = e * nx; A.vx -= A.im * x; A.vy -= A.im * y; A.w -= A.iI * (ax * y - ay * x); B.vx += B.im * x; B.vy += B.im * y; B.w += B.iI * (bx * y - by * x);
     }
   }
   private pull(r: Rod, h: number, bias: boolean, warm?: number) {

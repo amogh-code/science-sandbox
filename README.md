@@ -2,11 +2,19 @@
 
 **Write an experiment. Watch it happen in sand.**
 
-[Open the sandbox](https://amogh-code.github.io/science-sandbox/)
+[Start here](https://amogh-code.github.io/science-sandbox/) or [go straight to the sand](https://amogh-code.github.io/science-sandbox/play.html). [How it works](https://amogh-code.github.io/science-sandbox/how.html) says what was checked and what was not.
 
 ![A hammer and a feather landing together on the Moon](public/pictures/moon.jpg)
 
-Type a sentence like "Drop a piano and a cat from the Eiffel Tower." or "What if the Sun disappeared?" and it happens in a tray of sand. Drag the numbers in the sentence. Tap a word to swap it. Press **?** and the sandbox runs the experiment up to a hundred times and tells you what changes the result.
+Type a sentence like "Drop a piano and a cat from the Eiffel Tower." or "What if the Sun disappeared?" and it happens in a tray of sand. Press **?** and the sandbox runs the experiment up to a hundred times and tells you what changes the result.
+
+| | Phone | Laptop |
+|---|---|---|
+| Change a number | tap it, then pull the dial | drag it, scroll over it, or arrow keys |
+| Swap a word | tap it, choices rise from the bottom | click it |
+| Write your own | the pencil | just start typing |
+| Next | flick the sand sideways | right arrow |
+| Again | the round arrow | space |
 
 | | |
 |---|---|
@@ -40,10 +48,12 @@ npm test
 npm run build
 ```
 
-`tools/play.mjs` plays the page in a real browser. `tools/pictures.mjs` makes every picture on the page by running the experiments.
+`tools/play.mjs` plays all three pages in a real browser, as a laptop and as a phone, and breaks them on purpose. `tools/pace.mjs` times every experiment with the processor slowed down four times. `tools/pictures.mjs` and `tools/start-pictures.mjs` make every picture by running the experiments.
 
 ## Where things are
 
+- `index.html` is the start page, `play.html` the sandbox, `how.html` how it works
+- `src/start` runs the three small trays on the start page
 - `src/lang` reads sentences and answers questions
 - `src/kinds` holds the 40 experiments
 - `src/engine` holds the physics
@@ -52,6 +62,6 @@ npm run build
 
 ## Limits
 
-Most scenes are flat. Small things are drawn bigger than life. Crater sizes can be off by a third. Outbreaks, foxes and rabbits are simple dots with simple rules, not forecasts. No chemistry and no circuits.
+Most scenes are flat. Small things are drawn bigger than life. Crater sizes can be off by a third. Outbreaks, foxes and rabbits are simple dots with simple rules, not forecasts. No chemistry and no circuits. Not yet tried on a real phone, in Safari or in Firefox. Nobody has measured whether playing with it teaches anything.
 
 MIT licence. The font is Quicksand (Open Font License).

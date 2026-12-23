@@ -13,7 +13,7 @@ export class Stage {
   labels: { text: string; x: number; y: number; size: number; align?: CanvasTextAlign; color?: string; wait?: number }[] = []; labelled = 0;
   private pens = new Map<string, [number, number]>(); shake = 0;
   constructor(public sand: Sand, public over: HTMLCanvasElement) { this.c = over.getContext('2d')!; }
-  get small() { return this.sand.w < 700; }
+  get small() { return this.sand.w < 700 || this.sand.h < 480; }
   static look(w: World): SandLook { return { sand: rgb(w.sand), dark: rgb(w.dark), ink: rgb(w.ink), spark: w.spark }; }
 
   /** Choose the scale so the world rectangle fills the free part of the tray. */
@@ -33,11 +33,13 @@ export class Stage {
   dent(x: number, y: number, r: number, depth = 6, tint: number | string | null = null, alpha = 0.5) { this.sand.stroke(this.X(x), this.Y(y), this.X(x), this.Y(y) + 0.01, r, depth, tint === null ? null : typeof tint === 'string' ? rgb(tint) : this.powder(tint), alpha); }
   /** Keep powder off the words. */
   clip = false;
+  /** A small tray: no extra strokes under the ground. */
+  bare = false;
   line(x0: number, y0: number, x1: number, y1: number, width = 4, depth = 5, tint: number | string | null = null, alpha = 0.9) { if (this.clip) { const lo = this.wy(this.box.y + this.box.h + 26), hi = this.wy(this.box.y - 6), d = y1 - y0; if (Math.max(y0, y1) < lo || Math.min(y0, y1) > hi) return; if (d) { const at = (y: number) => x0 + (x1 - x0) * (y - y0) / d, a = Math.min(hi, Math.max(lo, y0)), b = Math.min(hi, Math.max(lo, y1)); [x0, x1, y0, y1] = [at(a), at(b), a, b]; } } this.sand.stroke(this.X(x0), this.Y(y0), this.X(x1), this.Y(y1), width, depth, tint === null ? null : typeof tint === 'string' ? rgb(tint) : this.powder(tint), alpha); }
   /** The ground: a deep raked line across the tray with a few strokes under it. */
   ground(y: number, x0?: number, x1?: number) {
     const Y = this.Y(y), a = x0 === undefined ? -20 : this.X(x0), b = x1 === undefined ? this.sand.w + 20 : this.X(x1); this.sand.stroke(a, Y + 5, b, Y + 5, 5, 8, null, 0, 0.7);
-    for (let i = 1; i < 4; i++) this.sand.stroke(a + i * 9, Y + 5 + i * 9, b - i * 9, Y + 5 + i * 9, 2.4, 3 - i * 0.75, null, 0, 0.8);
+    if (!this.bare) for (let i = 1; i < 4; i++) this.sand.stroke(a + i * 9, Y + 5 + i * 9, b - i * 9, Y + 5 + i * 9, 2.4, 3 - i * 0.75, null, 0, 0.8);
   }
   field(data: Float32Array, n: number, m: number, r: Rect, amp: number, look?: FieldLook) { this.sand.field(data, n, m, [r.x, r.y, r.x + r.w, r.y + r.h], amp, look); }
 

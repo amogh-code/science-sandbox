@@ -1,5 +1,5 @@
 // Makes the pictures on the page by running the real thing: gallery trays, measurement graphs and big screenshots.
-// node tools/pictures.mjs http://localhost:5199/ [trays|proof|big] [from] [count]
+// node tools/pictures.mjs http://localhost:5199/play.html [trays|proof|big] [from] [count]
 import { chromium } from 'playwright-core';
 import { mkdirSync } from 'node:fs';
 const [base, what = 'trays', from = 0, count = 99] = process.argv.slice(2), b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });

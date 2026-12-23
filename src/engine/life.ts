@@ -45,6 +45,12 @@ export class Spots {
   constructor(public n: number, public m: number, public feed = 0.035, public kill = 0.0625, seed = 'spots') { const s = n * m, g = new Rng(seed); this.a = new Float32Array(s).fill(1); this.b = new Float32Array(s); this.c = new Float32Array(s); this.d = new Float32Array(s); for (let k = 0; k < 14; k++) this.seed(g.range(0.1, 0.9) * n, g.range(0.1, 0.9) * m); }
   seed(x: number, y: number, r = 4) { for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (i * i + j * j <= r * r) { const q = ((y + j + this.m) % this.m | 0) * this.n + ((x + i + this.n) % this.n | 0); this.b[q] = 0.9; this.a[q] = 0.3; } }
   step() {
-    const { n, m, a, b, c, d, feed, kill } = this; for (let j = 0; j < m; j++) { const u = (j + m - 1) % m * n, v = (j + 1) % m * n, w = j * n; for (let i = 0; i < n; i++) { const l = (i + n - 1) % n, r = (i + 1) % n, q = w + i, la = 0.2 * (a[w + l] + a[w + r] + a[u + i] + a[v + i]) + 0.05 * (a[u + l] + a[u + r] + a[v + l] + a[v + r]) - a[q], lb = 0.2 * (b[w + l] + b[w + r] + b[u + i] + b[v + i]) + 0.05 * (b[u + l] + b[u + r] + b[v + l] + b[v + r]) - b[q], k = a[q] * b[q] * b[q]; c[q] = a[q] + la - k + feed * (1 - a[q]); d[q] = b[q] + 0.5 * lb + k - (kill + feed) * b[q]; } } this.a = c; this.b = d; this.c = a; this.d = b;
+    const { n, m, a, b, c, d, feed, kill } = this, lose = kill + feed;
+    for (let j = 0; j < m; j++) {
+      // Slide a window of three along the row, so each cell is looked up once, and the edges join up.
+      const u = (j ? j - 1 : m - 1) * n, v = (j < m - 1 ? j + 1 : 0) * n, w = j * n; let e = n - 1;
+      let al = a[w + e], as = a[u + e] + a[v + e], a0 = a[w], at = a[u] + a[v], bl = b[w + e], bs = b[u + e] + b[v + e], b0 = b[w], bt = b[u] + b[v];
+      for (let i = 0; i < n; i++) { e = i < n - 1 ? i + 1 : 0; const ar = a[w + e], au = a[u + e] + a[v + e], br = b[w + e], bu = b[u + e] + b[v + e], k = a0 * b0 * b0; c[w + i] = a0 + 0.2 * (al + ar + at) + 0.05 * (as + au) - a0 - k + feed * (1 - a0); d[w + i] = b0 + 0.5 * (0.2 * (bl + br + bt) + 0.05 * (bs + bu) - b0) + k - lose * b0; al = a0; a0 = ar; as = at; at = au; bl = b0; b0 = br; bs = bt; bt = bu; }
+    } this.a = c; this.b = d; this.c = a; this.d = b;
   }
 }
