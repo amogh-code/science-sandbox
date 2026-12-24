@@ -1,6 +1,6 @@
 /** Everyday things: mass in kg, width and height in m, how much air they catch (Cd times area, m²), and which picture to draw. */
 export interface Thing { id: string; names: string; m: number; w: number; h: number; cda: number; pic: Pic; round?: boolean; rho?: number; color?: string; bounce?: number }
-export type Pic = 'ball' | 'hammer' | 'feather' | 'block' | 'egg' | 'apple' | 'piano' | 'elephant' | 'car' | 'person' | 'bowling' | 'coin' | 'book' | 'cat' | 'balloon' | 'rock' | 'melon' | 'paper' | 'football' | 'basketball' | 'crate' | 'anvil' | 'rocket' | 'phone' | 'ice' | 'cork' | 'duck' | 'wheel' | 'ring' | 'pig' | 'arrow' | 'planet' | 'star' | 'ship';
+export type Pic = 'ball' | 'hammer' | 'feather' | 'block' | 'egg' | 'apple' | 'piano' | 'elephant' | 'car' | 'person' | 'bowling' | 'coin' | 'book' | 'cat' | 'balloon' | 'rock' | 'melon' | 'paper' | 'football' | 'basketball' | 'crate' | 'anvil' | 'rocket' | 'phone' | 'ice' | 'cork' | 'duck' | 'wheel' | 'ring' | 'pig' | 'arrow' | 'planet' | 'star' | 'ship' | 'dog' | 'tiger' | 'horse' | 'cow' | 'whale' | 'mouse' | 'ant' | 'chicken' | 'truck' | 'bus';
 const t = (id: string, names: string, m: number, w: number, h: number, cd: number, pic: Pic, more: Partial<Thing> = {}): Thing => ({ id, names, m, w, h, cda: cd * w * h * (more.round ? Math.PI / 4 : 1), pic, ...more });
 export const THINGS: Thing[] = [
   t('hammer', 'hammer,mallet', 1.32, 0.13, 0.33, 1.0, 'hammer', { rho: 3200 }),
@@ -30,16 +30,16 @@ export const THINGS: Thing[] = [
   t('piano', 'piano,grand piano', 480, 1.5, 1.5, 1.1, 'piano', { rho: 280 }),
   t('elephant', 'elephant,elephants', 5000, 5.5, 3.2, 0.9, 'elephant', { rho: 1000 }),
   t('car', 'car,cars', 1500, 4.4, 1.5, 0.32, 'car', { rho: 300 }),
-  t('truck', 'truck,lorry,trucks', 15000, 8, 3, 0.8, 'car', { rho: 350, color: '#2c6e5a' }),
-  t('bus', 'bus', 12000, 11, 3.1, 0.7, 'car', { rho: 200, color: '#b3202e' }),
+  t('truck', 'truck,lorry,trucks', 15000, 8, 3, 0.8, 'truck', { rho: 350, color: '#2c6e5a' }),
+  t('bus', 'bus', 12000, 11, 3.1, 0.7, 'bus', { rho: 200, color: '#b3202e' }),
   t('person', 'person,human,man,woman,skydiver,diver,jumper,parachutist,boy,girl,kid,child,astronaut,me,student,adult', 80, 0.5, 1.75, 0.5, 'person', { rho: 985 }),
   t('cat', 'cat,cats,kitten', 4.5, 0.46, 0.25, 0.9, 'cat', { rho: 1000 }),
-  t('dog', 'dog,puppy', 25, 0.8, 0.55, 0.9, 'cat', { rho: 1000, color: '#8a5a30' }),
-  t('tiger', 'tiger,lion', 200, 2, 1, 0.9, 'cat', { rho: 1000, color: '#c9862c' }), t('horse', 'horse', 500, 2.4, 1.6, 0.9, 'pig', { rho: 1000, color: '#7d5230' }), t('whale', 'whale', 100000, 25, 5, 0.3, 'pig', { rho: 1000, color: '#50687c' }), t('chicken', 'chicken,hen,penguin,bird', 2, 0.3, 0.35, 0.7, 'duck', { rho: 900 }),
-  t('mouse', 'mouse', 0.02, 0.08, 0.03, 0.9, 'cat', { rho: 1000, color: '#8d8a88' }),
-  t('ant', 'ant', 0.000003, 0.005, 0.002, 1.0, 'cat', { rho: 1000, color: '#2a2320' }),
+  t('dog', 'dog,puppy', 25, 0.8, 0.55, 0.9, 'dog', { rho: 1000, color: '#8a5a30' }),
+  t('tiger', 'tiger,lion', 200, 2, 1, 0.9, 'tiger', { rho: 1000, color: '#c9862c' }), t('horse', 'horse', 500, 2.4, 1.6, 0.9, 'horse', { rho: 1000, color: '#7d5230' }), t('whale', 'whale', 100000, 25, 5, 0.3, 'whale', { rho: 1000, color: '#50687c' }), t('chicken', 'chicken,hen,penguin,bird', 2, 0.3, 0.35, 0.7, 'chicken', { rho: 900 }),
+  t('mouse', 'mouse', 0.02, 0.08, 0.03, 0.9, 'mouse', { rho: 1000, color: '#8d8a88' }),
+  t('ant', 'ant', 0.000003, 0.005, 0.002, 1.0, 'ant', { rho: 1000, color: '#2a2320' }),
   t('pig', 'pig', 100, 1.2, 0.7, 0.9, 'pig', { rho: 1000 }),
-  t('cow', 'cow', 650, 2.4, 1.5, 0.9, 'pig', { rho: 1000, color: '#ece6da' }),
+  t('cow', 'cow', 650, 2.4, 1.5, 0.9, 'cow', { rho: 1000, color: '#ece6da' }),
   t('duck', 'duck,rubber duck', 0.08, 0.1, 0.1, 0.5, 'duck', { rho: 150 }),
   t('coin', 'coin,penny,coins', 0.0075, 0.024, 0.024, 1.1, 'coin', { rho: 8000 }),
   t('book', 'book,textbook', 0.9, 0.2, 0.26, 1.1, 'book', { rho: 700 }),

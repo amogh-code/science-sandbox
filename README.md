@@ -2,7 +2,7 @@
 
 **Write an experiment. Watch it happen in sand.**
 
-[Start here](https://amogh-code.github.io/science-sandbox/) or [go straight to the sand](https://amogh-code.github.io/science-sandbox/play.html). [How it works](https://amogh-code.github.io/science-sandbox/how.html) says what was checked and what was not.
+[Start here](https://amogh-code.github.io/science-sandbox/) or [go straight to the sand](https://amogh-code.github.io/science-sandbox/play.html). See [what you do](https://amogh-code.github.io/science-sandbox/product.html), [why it exists and what it can't do](https://amogh-code.github.io/science-sandbox/about.html), and [how it's made](https://amogh-code.github.io/science-sandbox/made.html).
 
 ![A hammer and a feather landing together on the Moon](public/pictures/moon.jpg)
 
@@ -37,7 +37,7 @@ There is no chatbot and no server. A small grammar reads the sentence, and every
 | Length of the year on 8 planets | 88 days to 165 years | within 0.6% |
 | Jump from the edge of space (2012) | 260 s of free fall, 377 m/s | within 2% and 5% |
 
-Reading was tested on 107 handwritten sentences. 105 went to the right experiment the first time. The two that did not were then fixed.
+Reading was tested on 107 handwritten sentences. 105 went to the right experiment the first time. The two that did not were then fixed. A test also builds all 19,836 sentences of the form "Drop a piano and a cat on Mars" from 58 things and 12 worlds.
 
 ## Run it yourself
 
@@ -48,12 +48,12 @@ npm test
 npm run build
 ```
 
-`tools/play.mjs` plays all three pages in a real browser, as a laptop and as a phone, and breaks them on purpose. `tools/pace.mjs` times every experiment with the processor slowed down four times. `tools/pictures.mjs` and `tools/start-pictures.mjs` make every picture by running the experiments.
+`tools/play.mjs` plays the sandbox in a real browser, as a laptop and as a phone, and breaks it on purpose. `tools/pages.mjs` tries every control on the other four pages at seven sizes and with reduced motion. `tools/pace.mjs` times every experiment with the processor slowed down four times. `tools/pictures.mjs` and `tools/site-pictures.mjs` make the pictures by running the experiments.
 
 ## Where things are
 
-- `index.html` is the start page, `play.html` the sandbox, `how.html` how it works
-- `src/start` runs the three small trays on the start page
+- `index.html`, `product.html`, `about.html` and `made.html` explain it, `play.html` is the sandbox
+- `src/site` runs the raked garden and the live trays on the four pages around the sandbox
 - `src/lang` reads sentences and answers questions
 - `src/kinds` holds the 40 experiments
 - `src/engine` holds the physics
@@ -62,6 +62,6 @@ npm run build
 
 ## Limits
 
-Most scenes are flat. Small things are drawn bigger than life. Crater sizes can be off by a third. Outbreaks, foxes and rabbits are simple dots with simple rules, not forecasts. No chemistry and no circuits. Not yet tried on a real phone, in Safari or in Firefox. Nobody has measured whether playing with it teaches anything.
+Most scenes are flat. Small things are drawn bigger than life, and about half of the things it knows are drawn as a labelled crate. Crater sizes can be off by a third. Outbreaks, foxes and rabbits are simple dots with simple rules, not forecasts. No chemistry and no circuits. Not yet tried on a real phone, in Safari or in Firefox. Nobody has measured whether playing with it teaches anything.
 
 MIT licence. The font is Quicksand (Open Font License).

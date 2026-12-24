@@ -18,7 +18,7 @@
     "Press the arrow, or flick the sand, to see the next one."
   ],
   "built": [
-    "A small hand-written grammar reads the sentence. There is no chatbot, and nothing you type leaves your device.",
+    "A small grammar reads the sentence. There is no chatbot, and nothing you type leaves your device.",
     "Each experiment runs on its own physics engine: falling through real air, orbits, waves, light, wind, colliding blocks, gas, spreading illness and more.",
     "The sand is a height map lit by one low sun, so grooves, dents and waves are all real slopes.",
     "It was checked against real measurements: gold foil counts from 1913, school flu from 1978, raindrops from 1949 and the years of eight planets."
@@ -38,7 +38,7 @@
     },
     {
       "name": "Vitest",
-      "why": "Runs 33 tests against textbook answers and real measurements."
+      "why": "Runs 37 tests, some against textbook answers and real measurements."
     },
     {
       "name": "Playwright",
@@ -104,13 +104,21 @@
   ],
   "limits": [
     "It knows 40 kinds of experiment. No chemistry and no circuits yet. When it does not know, it says so.",
-    "Most scenes are flat, and small things are drawn bigger than life. The numbers are real.",
+    "Most scenes are flat, and small things are drawn bigger than life. About half of the things it knows are drawn as a labelled crate. The numbers are real.",
     "Crater sizes can be off by a third.",
     "Outbreaks, foxes and rabbits are simple dots with simple rules, not forecasts.",
     "It has been tested at phone sizes in a desktop browser, not yet on a real phone, in Safari or in Firefox.",
     "Nobody has measured whether playing with it teaches anything."
   ],
   "pictures": [
+    {
+      "src": "https://amogh-code.github.io/science-sandbox/site/laptop.webp",
+      "text": "The sandbox on a laptop"
+    },
+    {
+      "src": "https://amogh-code.github.io/science-sandbox/site/phone-dial.webp",
+      "text": "On a phone, a dial for the thumb"
+    },
     {
       "src": "https://amogh-code.github.io/science-sandbox/pictures/moon.jpg",
       "text": "A hammer and a feather on the Moon"

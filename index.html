@@ -4,58 +4,58 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Science Sandbox: write an experiment, watch it happen</title>
-  <meta name="description" content="A pretend world that follows the real rules. Write an experiment in plain words and it happens in a tray of sand.">
-  <meta name="theme-color" content="#e3bf85">
-  <meta property="og:title" content="Science Sandbox">
-  <meta property="og:description" content="Write an experiment. Watch it happen in sand.">
+  <meta name="description" content="Write any experiment in plain words and it happens in a tray of sand, by the real rules of physics.">
+  <meta name="theme-color" content="#9a6634">
+  <meta property="og:title" content="Science Sandbox: write an experiment, watch it happen">
+  <meta property="og:description" content="Write any experiment in plain words and it happens in a tray of sand, by the real rules of physics.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://amogh-code.github.io/science-sandbox/">
   <meta property="og:image" content="https://amogh-code.github.io/science-sandbox/pictures/moon.jpg">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <script>if (location.hash.length > 1 || location.search.length > 1) location.replace('play.html' + location.search + location.hash);</script>
-  
 </head>
-<body>
+<body class="home">
+<div class="bar"><nav class="rake" aria-label="Pages"><a href="./" aria-current=page>Home</a><a href="product.html">Product</a><a href="about.html">About</a><a href="made.html">How it’s made</a></nav><a class="stone go" href="play.html" data-touch>Start</a></div>
 <main>
-  <section class="yard" id="yard">
-    <canvas id="garden" data-busy aria-hidden="true"></canvas>
-    <header><p class="name">Science Sandbox</p><a class="skip" id="skip" href="play.html">Skip</a></header>
-    <div class="say">
-      <h1 id="big"><span>Write</span> <span>an</span> <span data-hue="0">experiment.</span> <br><span>Watch</span> <span>it</span> <span data-hue="1">happen.</span></h1>
-      <p class="plain">A pretend world that follows the real rules, so you can try what you never could.</p>
+  <section class="yard">
+    <canvas class="floor" data-busy aria-hidden="true"></canvas>
+    <a class="name" href="./" data-isle="4 14 1">Science Sandbox</a>
+    <div class="say" data-isle="16 34 2" data-isle-s="8 26 1">
+      <h1 data-press>Write an <em>experiment.</em> Watch&nbsp;it <b>happen.</b></h1>
+      <p class="sub">Your sentence. Real physics. A tray of sand.</p>
     </div>
-    <ol class="rail" id="rail" tabindex="0" aria-label="What you will do">
-      <li><div class="frame" data-play="write"><img src="start/write.jpg" alt="A piano and a cat fall into the sand." width="640" height="430"></div><p>Write anything.</p></li>
-      <li><div class="frame" data-play="change"><img src="start/change.jpg" alt="A thrown cannonball flies higher as its angle is dragged up." width="640" height="430"></div><p>Change any word or number.</p></li>
-      <li><div class="frame" data-play="ask"><img src="start/ask.jpg" alt="A graph of pebbles with one line through them: four times longer, two times the swing time." width="640" height="430"></div><p>Ask what matters.</p></li>
-    </ol>
-    <div class="dots" id="dots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-    <div class="foot">
-      <div class="take"><b>Our take</b><p>Somebody else's experiment is still a textbook.</p><small>Most simulations give you their setup and a few sliders. Here the question is yours.</small></div>
-      <div class="keep"><b>You leave with</b><p>A rule of nature you found yourself, and a link to show it.</p></div>
-      <div class="go"><a class="stone" id="go" href="play.html" data-touch>Start</a><span class="keys">or press <kbd>Enter</kbd></span></div>
+    <div class="big" data-isle="0 24 3" data-isle-s="8 12 1">
+      <div class="frame" id="hero"><img src="start/hero.webp" alt="A piano and a cat fall past the Eiffel Tower into the sand." width="1000" height="700"></div>
+      <button class="more stone" id="more" data-touch aria-label="Show another experiment"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12h14"/><path d="M13 6.500l5.500 5.500-5.500 5.500"/></svg></button>
     </div>
+    <div class="begin"><a class="stone" id="start" href="play.html" data-touch data-isle="2 66 4">Start</a><span class="keys" data-isle="8 16 0">or press <kbd>Enter</kbd></span><a class="pill" id="skip" href="play.html" data-touch hidden>Carry on</a></div>
   </section>
 
-  <section class="what">
-    <div class="words"><h2>What is a simulation?</h2><p>A world you are allowed to break. You can take the Sun away, look, and put it back.</p></div>
-    <div class="guess">
-      <h3 id="q">Take the Sun away. Where does the Earth go?</h3>
-      <div class="frame" id="sun"><img src="start/sun.jpg" alt="The planets going round the Sun." width="900" height="560" loading="lazy"></div>
-      <div class="picks" id="picks"><button data-touch data-a="falls">It falls</button><button data-touch data-a="round">Keeps circling</button><button data-touch data-a="straight">Straight on</button></div>
-      <div class="answer"><p id="answer" role="status"></p><button class="pill" id="back" data-touch hidden>Put the Sun back</button></div>
+  <section class="bed space what">
+    <div class="ask">
+      <h2>Take the Sun away. Where does the Earth <em>go?</em></h2>
+      <div class="picks pebs" id="picks"><button class="peb" data-touch data-a="falls">It falls</button><button class="peb" data-touch data-a="round">Keeps circling</button><button class="peb" data-touch data-a="straight">Straight on</button></div>
+      <p class="sub" id="answer" role="status"></p>
+      <button class="pill" id="back" data-touch hidden>Put the Sun back</button>
     </div>
+    <div class="frame" id="sun"><img src="start/sun.jpg" alt="The planets going round the Sun." width="900" height="560" loading="lazy"></div>
   </section>
 
-  <section class="good">
-    <h2>Good to know</h2>
-    <ul class="facts"><li><b>10 s</b>for most experiments</li><li><b>40</b>kinds, from pianos to galaxies</li><li><b>0</b>sign-ups, sounds or adverts</li></ul>
-    <ul class="real"><li><b>Real:</b> gravity, air, light, orbits and chance.</li><li><b>Pretend:</b> the sizes you see. A piano is drawn big enough to watch.</li><li><b>Missing:</b> chemistry and circuits. It tells you when it can't.</li></ul>
-    <p class="more"><a href="how.html">How it works, and what is not proven</a></p>
-    <a class="stone big" id="go2" href="play.html" data-touch>Start</a>
+  <section class="bed facts">
+    <ul><li><b>10 s</b>for most experiments</li><li><b>40</b>kinds, from pianos to galaxies</li><li><b>0</b>sign-ups, sounds or adverts</li></ul>
   </section>
+
+  <section class="bed moon doors">
+    <ul>
+      <li><a href="product.html"><span class="frame"><img src="site/door-product.webp" alt="" width="800" height="560" loading="lazy"></span><h3>Textbooks don’t take requests.</h3></a></li>
+      <li><a href="about.html"><span class="frame"><img src="site/door-about.webp" alt="" width="800" height="560" loading="lazy"></span><h3>Nothing you see is its real size.</h3></a></li>
+      <li><a href="made.html"><span class="frame"><img src="site/door-made.webp" alt="" width="800" height="560" loading="lazy"></span><h3>It reads. It doesn’t guess.</h3></a></li>
+    </ul>
+  </section>
+
+  <section class="bed last"><h2>What would <em>you</em> drop?</h2><a class="stone" href="play.html" data-touch>Start</a></section>
 </main>
-<script type="module" src="/src/start/main.ts"></script>
+<script type="module" src="/src/site/home.ts"></script>
 <script src="https://amogh-code.github.io/signature.js" defer></script>
 </body>
 </html>

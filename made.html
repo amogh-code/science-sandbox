@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>How Science Sandbox is made</title>
+  <meta name="description" content="Watch it take a sentence apart, step a comet round the Sun and draw its own sand. Every number timed on your device.">
+  <meta name="theme-color" content="#9a6634">
+  <meta property="og:title" content="How Science Sandbox is made">
+  <meta property="og:description" content="Watch it take a sentence apart, step a comet round the Sun and draw its own sand. Every number timed on your device.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://amogh-code.github.io/science-sandbox/made.html">
+  <meta property="og:image" content="https://amogh-code.github.io/science-sandbox/pictures/moon.jpg">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+</head>
+<body class="made">
+<div class="bar"><nav class="rake" aria-label="Pages"><a href="./">Home</a><a href="product.html">Product</a><a href="about.html">About</a><a href="made.html" aria-current=page>How it’s made</a></nav><a class="stone go" href="play.html" data-touch>Start</a></div>
+<main>
+  <section class="yard">
+    <canvas class="floor" data-busy aria-hidden="true"></canvas>
+    <a class="name" href="./" data-isle="4 14 1">Science Sandbox</a>
+    <h1 data-press data-isle="14 30 2" data-isle-s="8 22 1">It reads. It doesn’t <em>guess.</em></h1>
+    <div class="mill" data-isle="16 26 2" data-isle-s="8 16 0">
+      <label class="slip"><span class="hid">Write an experiment</span><input id="say" value="Drop a piano from the Eiffel Tower on the Moon." spellcheck="false" autocomplete="off" enterkeyhint="done" maxlength="120"></label>
+      <p class="parts" id="parts" aria-live="polite"></p>
+      <ol class="votes" id="votes"></ol>
+      <p class="took" id="took"></p>
+    </div>
+    <div class="pebs tries" id="tries" data-isle="10 30 1" data-isle-s="8 16 0"><button class="peb" data-touch>Swing an elephant on a 20 m rope.</button><button class="peb" data-touch>Float an anvil in honey.</button><button class="peb" data-touch>Bake a cake.</button></div>
+  </section>
+
+  <section class="bed space comet">
+    <div><h2>Then it moves the world in <em>tiny steps.</em></h2><p class="sub">Halley’s comet, once round the Sun.</p><label class="dial"><b id="many">100 steps</b><input type="range" id="steps" min="0" max="7" step="1" value="0" aria-label="Steps in one lap"></label><p class="miss" id="miss" role="status"></p></div>
+    <canvas id="lap" role="img" aria-label="The path of Halley’s comet, one dot for every step"></canvas>
+  </section>
+
+  <section class="bed light">
+    <div class="frame" id="heap"><img src="start/sun.webp" alt="Grooves in the sand, lit from one side." width="900" height="560" loading="lazy"><button id="sun" aria-label="The sun. Drag it, or use the arrow keys."></button></div>
+    <div><h2>Every grain has a height. Drag the <em>sun.</em></h2><p class="sub">No photos. The sand is worked out as you watch.</p></div>
+  </section>
+
+  <section class="bed moon pairs">
+    <h2>Six answers we can <b>check.</b></h2>
+    <ol id="pairs"></ol>
+    <p class="sub"><span id="ran" role="status"></span></p><button class="peb" id="again" data-touch>Work them out again</button>
+  </section>
+
+  <section class="bed real">
+    <h2>Pebbles were measured by people. The groove is <em>ours.</em></h2>
+    <div class="graph"><div class="frame" id="graph"><img src="proof/gold.jpg" alt="Nine pebbles close to one groove." width="1000" height="600" loading="lazy"></div><div><p class="near" id="near">within 27%</p><p class="sub" id="what"></p><div class="pebs" id="which"><button class="peb" data-touch data-id="gold">Gold, 1913</button><button class="peb" data-touch data-id="flu">Flu, 1978</button><button class="peb" data-touch data-id="rain">Rain, 1949</button><button class="peb" data-touch data-id="years">Planets</button></div></div></div>
+  </section>
+
+  <section class="bed mars tips">
+    <h2>What we chose, and what it <em>cost.</em></h2>
+    <ul><li><button class="saw" data-touch aria-pressed="false"><span class="up">A small grammar, not a chatbot.</span><span class="dn">It knows 40 kinds of experiment, not everything.</span><i class="beam" aria-hidden="true"></i><i class="foot" aria-hidden="true"></i></button></li><li><button class="saw" data-touch aria-pressed="false"><span class="up">It all runs on your device.</span><span class="dn">An old phone has to work hard.</span><i class="beam" aria-hidden="true"></i><i class="foot" aria-hidden="true"></i></button></li><li><button class="saw" data-touch aria-pressed="false"><span class="up">Every world is flat, like a tray.</span><span class="dn">Nothing can pass behind anything.</span><i class="beam" aria-hidden="true"></i><i class="foot" aria-hidden="true"></i></button></li><li><button class="saw" data-touch aria-pressed="false"><span class="up">Things drawn big enough to watch.</span><span class="dn">Their sizes are wrong.</span><i class="beam" aria-hidden="true"></i><i class="foot" aria-hidden="true"></i></button></li></ul>
+  </section>
+
+  <section class="bed moon guts">
+    <ul><li><b>0</b>libraries running inside. The physics is written in TypeScript.</li><li><b>1</b>sheet of sand, drawn by your graphics chip with WebGL.</li><li><b id="tests">37</b>tests, against formulas and real measurements among them.</li></ul>
+    <details><summary>Where the numbers come from</summary><ul class="src"><li><a href="https://www.desy.de/~hoffmann/Physik/GeigerMarsden-1913">Gold foil counts</a> Geiger and Marsden, 1913</li><li><a href="https://search.r-project.org/CRAN/refmans/outbreaks/html/influenza_england_1978_school.html">Boys in bed</a> an English boarding school, 1978</li><li><a href="https://scilit.com/publications/56bccd9ccb2b94bdd6e5137d27f77249">Falling raindrops</a> Gunn and Kinzer, 1949</li><li><a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Paths of the planets</a> NASA Jet Propulsion Laboratory</li><li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html">Gravity and air</a> NASA planetary fact sheets</li><li><a href="https://en.wikipedia.org/wiki/Red_Bull_Stratos">The jump from the edge of space</a> Red Bull Stratos, 2012</li><li><a href="https://pages.mtu.edu/~fmorriso/cm310/DataCorrelationsforExaminations2013.pdf">How air drags on a ball</a> Faith Morrison, 2013</li><li><a href="https://apps.dtic.mil/sti/pdfs/ADA224798.pdf">Swirls behind a pole</a> Williamson, 1989</li><li><a href="https://www-archiv.fdm.uni-hamburg.de/b-online/library/bio201/mendmonoresult.html">Counts of peas</a> Mendel, 1866</li><li><a href="https://worrydream.com/ScrubbingCalculator/">Numbers you can drag in a sentence</a> Bret Victor, 2011</li><li><a href="https://www.cs.utexas.edu/~novak/ajcl76.html">A program that read physics problems</a> Gordon Novak, 1976</li></ul></details>
+    <p class="code"><a href="https://github.com/amogh-code/science-sandbox">Read all the code</a></p>
+  </section>
+
+  <section class="bed last"><h2>Give it something to <em>read.</em></h2><a class="stone" href="play.html" data-touch>Start</a></section>
+</main>
+<script type="module" src="/src/site/made.ts"></script>
+<script src="https://amogh-code.github.io/signature.js" defer></script>
+</body>
+</html>

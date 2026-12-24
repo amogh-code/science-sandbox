@@ -15,7 +15,7 @@ interface Spot { word: string; x: number; y: number; w: number }
 
 /** A small tray that runs the real engines by itself. */
 export class Show {
-  sand: Sand; stage: Stage; board = new Board(); text = ''; typed = -1; scene: Scene | null = null; built: Built | null = null; world: World = WORLD.Earth; running = false; stamp: [string, string?] | null = null; spots: Spot[] = [];
+  sand: Sand; stage: Stage; board = new Board(); text = ''; typed = -1; scene: Scene | null = null; built: Built | null = null; world: World = WORLD.Earth; running = false; /** Which one the hero tray shows next. */ turn = 0; stamp: [string, string?] | null = null; spots: Spot[] = [];
   private glass = document.createElement('canvas'); private over = document.createElement('canvas'); private script: Generator<number, void, unknown> | null = null; private wait = 0; private dirty = true; private clock = 0; private stampA = 0; private seen = -1; private rakeX: number | null = null; private tip: { x: number; y: number; down: number; tx: number; ty: number; on: boolean } = { x: 0, y: 0, down: 0, tx: 0, ty: 0, on: false }; w = 0; h = 0; fresh = false;
   constructor(public host: HTMLElement, public play: Play | null, first = 'Earth') {
     this.world = WORLD[first]; this.sand = new Sand(this.glass, Stage.look(this.world)); this.stage = new Stage(this.sand, this.over); this.stage.bare = true; this.wear(this.world); this.glass.setAttribute('aria-hidden', 'true'); this.over.setAttribute('aria-hidden', 'true'); this.glass.dataset.busy = ''; host.append(this.glass, this.over); this.size();
@@ -29,7 +29,7 @@ export class Show {
   wipe() { this.scene = null; this.running = false; this.stamp = null; this.stampA = 0; this.stage.clear(); this.sand.rub(0, this.sand.w); this.sand.sweep = -1e6; this.rakeX = null; this.dirty = true; }
 
   // ---- what a script can do ----
-  private box(top: number) { const s = this.stage, m = this.w * 0.045; s.box = { x: m, y: top, w: this.w - m * 2, h: this.h - top - (this.h < 180 ? 20 : Math.max(48, this.h * 0.17)) }; }
+  private box(top: number) { const s = this.stage, m = this.w * 0.045; s.box = { x: m, y: top, w: this.w - m * 2, h: Math.max(48, this.h - top - (this.h < 180 ? 20 : Math.max(48, this.h * 0.21))) }; }
   *type(text: string) { this.wipe(); this.text = text; this.spots = []; this.built = build(text); this.wear(this.built!.exp.world); for (let i = 0; i <= text.length; i++) { this.typed = i; this.dirty = true; yield text[i] === ' ' ? 0.075 : 0.038; } this.typed = -1; this.dirty = true; yield 0.35; }
   /** Put a sentence up whole and set the scene, without running it. */
   put(text: string) { this.wipe(); this.typed = -1; this.text = text; this.built = build(text)!; this.wear(this.built.exp.world); this.lay(); this.box(this.foot); this.scene = this.built.exp.scene(this.stage); this.scene.wait = false; this.dirty = true; }
@@ -57,20 +57,37 @@ export class Show {
     const t = this.tip; t.x += (t.tx - t.x) * Math.min(1, this.dt * 9); t.y += (t.ty - t.y) * Math.min(1, this.dt * 9); if (t.on) { const r = 15 - t.down * 3; c.save(); c.shadowColor = 'rgba(22,12,2,.5)'; c.shadowBlur = 8 - t.down * 5; c.shadowOffsetX = 7 - t.down * 5; c.shadowOffsetY = 9 - t.down * 6; c.fillStyle = 'rgba(255,248,232,.92)'; c.beginPath(); c.arc(t.x, t.y, r, 0, 7); c.fill(); c.shadowColor = 'transparent'; c.lineWidth = 2; c.strokeStyle = 'rgba(66,37,12,.55)'; c.stroke(); c.restore(); }
     if (this.dirty) { this.board.put(this.sand, this.ink()); this.dirty = false; } this.sand.calm = [s.box.y - 8, this.h - (this.stamp ? this.h * 0.2 * this.stampA : -400)]; this.sand.render(this.clock); if (!this.fresh) { this.fresh = true; this.host.classList.add('live'); }
   }
-  foot = 0;
+  foot = 0; /** The largest the words may get. */ cap = 30;
   /** Wrap the sentence, colour the words that can be changed, remember where they are. */
   private lay(): Ink[] {
-    const c = this.stage.c, size = Math.round(Math.min(this.w * 0.068, 30)), x0 = this.w * 0.05, out: Ink[] = [], t = this.typed < 0 ? this.text : this.text.slice(0, this.typed); let x = x0, y = size * 1.35; c.font = `700 ${size}px Quicksand, sans-serif`; const gap = c.measureText(' ').width, marks = this.built?.knobs.marks ?? []; this.spots = [];
+    const c = this.stage.c, size = Math.round(Math.min(this.w * 0.068, this.cap)), x0 = this.w * 0.05, out: Ink[] = [], t = this.typed < 0 ? this.text : this.text.slice(0, this.typed); let x = x0, y = size * 1.35; c.font = `700 ${size}px Quicksand, sans-serif`; const gap = c.measureText(' ').width, marks = this.built?.knobs.marks ?? []; this.spots = [];
     for (const m of this.text.matchAll(/\S+/g)) { const full = m[0], w = c.measureText(full).width; if (x + w > this.w - x0 && x > x0) { x = x0; y += size * 1.22; } const k = marks.find(k => m.index < k.i1 && m.index + full.length > k.i0), part = t.slice(m.index, m.index + full.length), bare = full.replace(/[.,?]$/, ''), bw = c.measureText(bare).width; if (part) { const e: Ink = { text: part, x, y, size, color: k && k.tint !== undefined ? this.stage.hue(k.tint) : this.world.ink }; if (k && this.typed < 0) { if (k.kind === 'num') e.dots = [x, x + bw]; else e.bar = [x, x + bw]; } out.push(e); } this.spots.push({ word: full, x, y: y - size * 0.3, w: bw }); x += w + gap; }
     this.foot = y + size * 0.75; return out;
   }
   private ink(): Ink[] {
     const out = this.lay(), s = this.stage; for (const l of s.labels) if (!l.wait || this.clock > l.wait) out.push({ text: l.text, x: l.x, y: l.y, size: l.size, color: l.color ?? this.world.ink, align: l.align ?? 'left' });
-    if (this.stamp && this.h >= 180) { const k = this.stampA * this.stampA * (3 - 2 * this.stampA), c = s.c, [a, b] = this.stamp, t = b && a.length + b.length < 26 && /,$/.test(a) ? `${a} ${b}` : a; c.font = '700 100px Quicksand, sans-serif'; const z = Math.min(this.w * 0.085, this.w * 0.9 / c.measureText(t).width * 100); out.push({ text: t, x: this.w / 2, y: this.h - this.h * 0.05 - (1 - k) * 6, size: z, color: s.hue(0), a: k, align: 'center' }); } return out;
+    if (this.stamp && this.h >= 180) { const k = this.stampA * this.stampA * (3 - 2 * this.stampA), c = s.c, [a, b] = this.stamp, t = b && a.length + b.length < 36 && /,$/.test(a) ? `${a} ${b}` : a; c.font = '700 100px Quicksand, sans-serif'; const z = Math.min(this.w * 0.085, this.h * 0.125, this.w * 0.9 / c.measureText(t).width * 100); out.push({ text: t, x: this.w / 2, y: this.h - this.h * 0.05 - (1 - k) * 6, size: z, color: s.hue(0), a: k, align: 'center' }); } return out;
   }
+  // ---- what a page can ask for ----
+  /** Drop whatever is going on and follow this script instead. */
+  cue(script: Play) { this.script = script(this); this.wait = 0; this.tip.on = false; }
+  /** Rake, then run one sentence and leave its answer standing. */
+  once(text: string) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.jump(text); return; } this.cue(function* (s) { if (s.text) yield* s.rake(text); s.put(text); s.run(); yield* s.over_(0); }); }
+  /** The end of an experiment at once, for people who asked for less motion. */
+  jump(text: string) { this.script = null; this.put(text); const s = this.scene!; for (let t = 0; t < 14 && !s.done; t += 1 / 60) { this.stage.now = t; s.step(1 / 60); s.draw(); } this.stage.shake = 0; this.running = false; try { this.stamp = this.built?.exp.stamp?.(this.built.exp.run()) ?? null; } catch { this.stamp = null; } this.stampA = 1; this.dirty = true; this.draw(); }
+  /** An empty tray with nothing written in it, for a picture of the page's own. */
+  free(world: string, make: (s: Stage) => Scene, stamp?: [string, string?]) { this.script = null; this.wipe(); this.built = null; this.text = ''; this.wear(WORLD[world]); this.lay(); const m = Math.max(12, this.w * 0.035); this.stage.box = { x: m, y: m, w: this.w - m * 2, h: this.h - m * 2 }; this.scene = make(this.stage); this.running = true; if (stamp) { this.stamp = stamp; this.stampA = 1; } this.dirty = true; }
+  /** A sentence it cannot run. It says so. */
+  *refuse(text: string) { if (this.text) yield* this.rake('Drop a ball.'); this.wipe(); this.wear(WORLD.Earth); this.built = null; this.text = text; for (let i = 0; i <= text.length; i++) { this.typed = i; this.dirty = true; yield text[i] === ' ' ? 0.06 : 0.03; } this.typed = -1; this.dirty = true; yield 0.4; this.stamp = ['Not in this sandbox yet.']; yield 0.5; }
+  no(text: string) { if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.script = null; this.wipe(); this.wear(WORLD.Earth); this.built = null; this.typed = -1; this.text = text; this.stamp = ['Not in this sandbox yet.']; this.stampA = 1; this.dirty = true; this.draw(); return; } this.cue(s => s.refuse(text)); }
+  /** Draw once, for a page that holds still. */
+  dirtyAll() { this.dirty = true; this.draw(); }
   end() { this.sand.gl.getExtension('WEBGL_lose_context')?.loseContext(); this.glass.remove(); this.over.remove(); }
 }
 
+/** The big tray on the home page: a different corner of physics every few seconds. */
+export const HERO = ['Drop a piano and a cat from the Eiffel Tower.', 'Crash two galaxies.', 'Shine white light through a glass prism.', 'Topple 14 dominoes.', 'Drop a hammer and a feather on the Moon.', 'Drop two stones in a pond.'];
+export const hero = (from = 0): Play => function* (s) { for (let i = from; ; i++) { const t = HERO[i % HERO.length], next = HERO[(i + 1) % HERO.length]; s.turn = i + 1; yield* s.type(t); s.run(); yield* s.over_(1.6, 8); yield* s.rake(next); } };
 /** Write anything. */
 export const WRITE: Play = function* (s) { for (;;) { for (const [t, next] of [['Drop a piano and a cat.', 'Crash two galaxies.'], ['Crash two galaxies.', 'Topple 14 dominoes.'], ['Topple 14 dominoes.', 'Drop a piano and a cat.']]) { yield* s.type(t); s.run(); yield* s.over_(1.5, 8); yield* s.rake(next); } } };
 /** Change a number, then a word. */

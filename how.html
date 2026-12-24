@@ -2,80 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>How it works, and what is not proven: Science Sandbox</title>
-  <meta name="description" content="How Science Sandbox turns a sentence into an experiment, what was checked against real measurements, and what was not.">
-  <meta name="theme-color" content="#dcb87e">
-  <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/src/how/how.css">
-  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How it’s made: Science Sandbox</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://amogh-code.github.io/science-sandbox/made.html">
+  <script>location.replace(/limit|cannot|not/.test(location.hash) ? 'about.html#limits' : 'made.html');</script>
+  <meta http-equiv="refresh" content="1; url=made.html">
 </head>
-<body>
-<main>
-  <header><a href="./">Science Sandbox</a><a href="play.html">Open the sandbox</a></header>
-  <h1>Your sentence goes in. Real rules do the rest.</h1>
-
-  <ol class="steps">
-    <li><div class="frame tray"><p class="read"><span>Drop<i>action</i></span> a <span class="a">piano<i>480 kg</i></span> from the <span class="b">Eiffel Tower<i>330 m</i></span></p></div><p>It finds the action, the things and the numbers.</p></li>
-    <li><div class="frame tray"><p class="read chips"><b>+ on Earth</b><b>+ through air</b><b>+ from rest</b></p></div><p>It fills in what you left out.</p></li>
-    <li><div class="frame"><img src="trays/throw-a-cannonball-at-30-m-s-at-30-45-and-60.jpg" alt="Three thrown cannonballs, with a dent in the sand at every moment of the flight." width="800" height="500"></div><p>It moves everything a tiny step, thousands of times.</p></li>
-    <li><div class="frame"><img src="pictures/question.jpg" alt="Pebbles on graphs, with one line through each: what changes the swing time?" width="1280" height="800"></div><p>Press ? and it tries up to a hundred versions.</p></li>
-  </ol>
-  <p class="aside">It is not a chatbot. A small grammar reads the words, and nothing you type leaves your device.</p>
-
-  <section>
-    <h2><i class="peb"></i>Checked against real numbers</h2>
-    <p class="sub">Pebbles are what people measured. The groove is this sandbox.</p>
-    <ul class="proof">
-      <li><img src="proof/gold.jpg" alt="Nine pebbles close to one groove." width="1000" height="600" loading="lazy"><p><b>within 27%</b>Particles bouncing off gold, counted by eye in 1913. The counts span 4,000 to 1.</p></li>
-      <li><img src="proof/flu.jpg" alt="Fourteen pebbles near a hump-shaped groove." width="1000" height="600" loading="lazy"><p><b>off by 17 boys</b>Sick in bed at a school of 763 in 1978. Two numbers were fitted to it.</p></li>
-      <li><img src="proof/rain.jpg" alt="Fourteen pebbles on a rising groove." width="1000" height="600" loading="lazy"><p><b>within 6%</b>Raindrops up to 2 mm, timed in 1949.</p></li>
-      <li><img src="proof/years.jpg" alt="Eight pebbles on a straight groove." width="1000" height="600" loading="lazy"><p><b>within 0.6%</b>The year on all eight planets.</p></li>
-    </ul>
-    <p class="also">A jump from the edge of space in 2012: fall time within 2%, top speed within 5%.</p>
-    <p class="also">These match the textbook formula: falling, throwing, ramps, rolling, big swings, orbits, ripples, two slits, prisms, squeezed gas, honey, and light near a black hole.</p>
-  </section>
-
-  <section class="open">
-    <h2><i class="peb"></i>Not checked, not proven</h2>
-    <ul>
-      <li><b>That you learn more by writing your own.</b> We believe it. We have not tested it on anyone.</li>
-      <li><b>Craters.</b> Ours can be a third too wide. Meteor Crater comes out at 1.5 km, and the real one is 1.2 km.</li>
-      <li><b>Crowds, foxes and rabbits.</b> Dots with simple rules. They show why things boom and fade.</li>
-      <li><b>Galaxies, falling towers, leopard spots, swirling wind.</b> The right kind of rule, with no measurement to hold it against.</li>
-      <li><b>The rules it finds.</b> They hold for the range it tried, and may break outside it.</li>
-    </ul>
-  </section>
-
-  <section class="cannot">
-    <h2>What it cannot tell you</h2>
-    <ul>
-      <li>What will happen to a real person, building or outbreak. Never plan with it.</li>
-      <li>Anything about chemistry, circuits or cooking. It says so instead of guessing.</li>
-      <li>How big things look. A piano is drawn large enough to watch, and most scenes are flat.</li>
-      <li>What a strange object weighs. It calls it a 1 kg crate until you say.</li>
-    </ul>
-  </section>
-
-  <section class="from">
-    <h2>Where the numbers come from</h2>
-    <ul>
-      <li><a href="https://www.desy.de/~hoffmann/Physik/GeigerMarsden-1913">Gold foil counts</a> Geiger and Marsden, 1913</li>
-      <li><a href="https://search.r-project.org/CRAN/refmans/outbreaks/html/influenza_england_1978_school.html">Boys in bed</a> an English boarding school, 1978</li>
-      <li><a href="https://scilit.com/publications/56bccd9ccb2b94bdd6e5137d27f77249">Falling raindrops</a> Gunn and Kinzer, 1949</li>
-      <li><a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html">Paths of the planets</a> NASA Jet Propulsion Laboratory</li>
-      <li><a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html">Gravity and air</a> NASA planetary fact sheets</li>
-      <li><a href="https://en.wikipedia.org/wiki/Red_Bull_Stratos">The jump from the edge of space</a> Red Bull Stratos, 2012</li>
-      <li><a href="https://pages.mtu.edu/~fmorriso/cm310/DataCorrelationsforExaminations2013.pdf">How air drags on a ball</a> Faith Morrison, 2013</li>
-      <li><a href="https://apps.dtic.mil/sti/pdfs/ADA224798.pdf">Swirls behind a pole</a> Williamson, 1989</li>
-      <li><a href="https://www-archiv.fdm.uni-hamburg.de/b-online/library/bio201/mendmonoresult.html">Counts of peas</a> Mendel, 1866</li>
-      <li><a href="https://worrydream.com/ScrubbingCalculator/">Numbers you can drag in a sentence</a> Bret Victor, 2011</li>
-      <li><a href="https://www.cs.utexas.edu/~novak/ajcl76.html">A program that read physics problems</a> Gordon Novak, 1976</li>
-      <li><a href="https://github.com/amogh-code/science-sandbox">All the code</a> open to read</li>
-    </ul>
-  </section>
-  <a class="stone" href="play.html" data-touch>Start</a>
-</main>
-<script src="https://amogh-code.github.io/signature.js" defer></script>
-</body>
+<body><p><a href="made.html">How it’s made</a> <a href="about.html">What it can’t do</a></p></body>
 </html>

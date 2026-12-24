@@ -27,7 +27,7 @@ const tuck = (on: boolean) => (window as unknown as { Amogh?: { tuck(on: boolean
 
 export class App {
   sand: Sand; stage: Stage; board = new Board(); text = ''; last = ''; built: Built | null = null; quiz: Study | null = null; scene: Scene | null = null; world: World = WORLD.Moon;
-  hold = true; done = false; stampText: [string, string?] | null = null; private stampA = 0; private lineA = 1; private seen = -1; private dirty = true; editing = false; live = false;
+  hold = true; done = false; stampText: [string, string?] | null = null; private stampA = 0; private lineA = 1; private seen = -1; private dirty = true; editing = false; live = false; private hint: [string, string?] | null = null;
   private rake: { t: number; x: number; go: () => void } | null = null; private bench: Pebbles[] = []; private calm = matchMedia('(prefers-reduced-motion: reduce)'); private clock = 0; private stamps = 0; private shakeV = 0; private shakeX = 0; private slow = 0; private frames = 0; scale = 1; still = false; private finger: { x: number; y: number; x0: number; y0: number; t0: number; id: number; t: number; vx: number; vy: number; own: boolean } | null = null; private rects: { el: HTMLElement; m: Mark }[] = []; private visible = true; private idle = 0;
 
   constructor() {
@@ -108,6 +108,8 @@ export class App {
   frame(dt: number, draw = true) {
     const s = this.stage; this.clock += dt; s.now = this.clock; this.idle += dt; if (this.rake) { this.pump(5); return this.sweep(dt, draw); }
     if (this.scene && !(this.scene.wait && this.hold) && !this.editing) { this.scene.step(dt); const e = this.built?.exp.settle; if (e && !this.done) this.sand.settle(e, dt); if (this.scene.done && !this.done) { this.done = true; this.finish(); } }
+    // The very first tray hangs still until someone touches it, so say that it can be touched.
+    if (this.scene?.wait && this.hold && !this.stampText && this.idle > 0.9) { this.hint = this.stampText = [this.sheet ? 'Tap to let go.' : 'Click to let go.']; this.stampA = 0; } else if (this.hint && !(this.scene?.wait && this.hold)) { if (this.stampText === this.hint) this.stampText = null; this.hint = null; this.stampA = 0; this.dirty = true; }
     if (this.stampText && this.stampA < 1) { this.stampA = Math.min(1, this.stampA + dt * 3.2); this.dirty = true; } if (this.lineA < 1) { this.lineA = Math.min(1, this.lineA + dt * 4); this.dirty = true; } if (s.labelled !== this.seen) { this.seen = s.labelled; this.dirty = true; }
     if (draw) { this.jolt(dt); s.c.clearRect(0, 0, this.sand.w, this.sand.h); this.scene?.draw(); this.paint(); }
   }

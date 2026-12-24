@@ -47,7 +47,7 @@ export class Stage {
   thing(b: Body, x: number, y: number, a = 0, o: { min?: number; max?: number; stand?: boolean; alpha?: number } = {}) {
     const big = Math.max(b.w, b.h), min = o.min ?? (this.small ? 56 : 92), px = Math.min(o.max ?? 1e9, Math.max(min, big * this.k)), s = px / big; return this.pic(b.it.pic, x, y, b.w * s, b.h * s, a, b.color, { stand: o.stand, label: b.unknown || b.it.pic === 'crate' ? b.said : undefined, alpha: o.alpha });
   }
-  sizeOf(b: Body, min?: number, max?: number): [number, number] { const big = Math.max(b.w, b.h), px = Math.min(max ?? 1e9, Math.max(min ?? (this.small ? 56 : 92), big * this.k)), s = px / big; return [b.w * s, b.h * s]; }
+  sizeOf(b: Body, min?: number, max?: number): [number, number] { const big = Math.max(b.w, b.h), px = Math.min(Math.max(8, max ?? 1e9), Math.max(min ?? (this.small ? 56 : 92), big * this.k)), s = px / big; return [b.w * s, b.h * s]; }
   pic(pic: Pic, x: number, y: number, w: number, h: number, a = 0, color?: string, o: { stand?: boolean; label?: string; alpha?: number; sh?: number } = {}): [number, number] {
     if (pic === 'feather') w = Math.max(w, h * 0.3); const c = this.c; c.save(); c.globalAlpha = o.alpha ?? 1; c.translate(this.X(x), this.Y(y) - (o.stand ? h / 2 : 0)); c.rotate(-a); drawPic(c, pic, w, h, color, { label: o.label, sh: o.sh }); c.restore(); return [w, h];
   }

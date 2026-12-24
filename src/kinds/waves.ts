@@ -90,7 +90,7 @@ export const lens: Kind = {
 };
 
 export const wind: Kind = {
-  id: 'wind', field: 'Water', cues: { wind: 7, blow: 6, breeze: 5, stream: 3, flagpole: 6, pole: 4, chimney: 5, wire: 3, vortex: 7, swirl: 5, flow: 5, river: 2, past: 1.5, airflow: 6, aerodynamic: 6, wing: 5 }, bonus: r => r.has('light', 'siren', 'black') ? -6 : 0,
+  id: 'wind', field: 'Water', cues: { wind: 7, blow: 6, breeze: 5, stream: 3, flagpole: 6, pole: 4, chimney: 5, wire: 1, vortex: 7, swirl: 5, flow: 5, river: 2, past: 1.5, airflow: 6, aerodynamic: 6, wing: 5 }, bonus: r => r.has('light', 'siren', 'black') ? -6 : 0,
   examples: ['Blow wind past a flagpole at 5 m/s.', 'Blow wind past an elephant.'],
   make(k): Experiment {
     const w = k.world(), f = k.fluid(), U = k.num('speed', 'speed', 5, { min: 0.01, max: 60, cue: ['wind', 'at'], say: 'at {}' }), th = k.r.things.find(t => t.id !== 'log' || t.said !== 'wood'), D = k.num('width', 'length', th ? Math.min(th.it.w, th.it.h) : 0.1, { min: 1e-4, max: 100, cue: ['wide', 'thick', 'across', 'pole'], say: '' }); if (th) k.marks.push({ i0: th.i0, i1: th.i1, kind: 'thing', choices: ['ball', 'elephant', 'car', 'person', 'block', 'pig'] }); const rho = f?.rho ?? w.air, mu = f?.mu ?? 1.8e-5, Re = rho * U * D / mu, St = Re < 47 ? 0 : Re < 190 ? -3.3265 / Re + 0.1816 + 1.6e-4 * Re : 0.2, freq = St * U / D;
