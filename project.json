@@ -1,6 +1,9 @@
 {
   "title": "Science Sandbox",
   "words": "Living sentences",
+  "line": "Write an experiment in plain words and it happens in a tray of sand.",
+  "section": "maths",
+  "wow": 2,
   "play": "play.html",
   "what": [
     "Write an experiment in plain words and it happens in a tray of sand.",
